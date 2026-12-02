@@ -10,42 +10,10 @@ pub fn run(input: String) -> (i32, i32) {
 }
 
 fn get_p1(input: &Vec<char>) -> i32 {
-    let c_to_n = HashMap::from([
-        ('r', 0),
-        ('o', 1),
-        ('y', 2),
-        ('g', 3),
-        ('b', 4),
-        ('v', 5),
-    ]);
-
-    let mut curr_pos: i32 = 0;
-    let mut out: i32 = 0;
-    for c in input {
-        let n: i32 = *c_to_n.get(&c).unwrap();
-        let steps: i32;
-        if n <= curr_pos {
-            steps = 6 + n - curr_pos;
-        } else {
-            steps = n - curr_pos;
-        }
-        out += steps;
-        curr_pos = (curr_pos + steps) % (c_to_n.len()) as i32;
-    }
-
-    out
+    get_step_count(input)
 }
 
 fn get_p2(input: &Vec<char>) -> i32 {
-    let c_to_n = HashMap::from([
-        ('r', 0),
-        ('o', 1),
-        ('y', 2),
-        ('g', 3),
-        ('b', 4),
-        ('v', 5),
-    ]);
-
     let ranking = HashMap::from([
         ('r', 0),
         ('o', 5),
@@ -58,9 +26,22 @@ fn get_p2(input: &Vec<char>) -> i32 {
     let mut sorted = input.clone();
     sorted.sort_by(|a, b| ranking.get(a).unwrap().cmp(ranking.get(b).unwrap()));
 
+    get_step_count(&sorted)
+}
+
+fn get_step_count(input: &Vec<char>) -> i32 {
+    let c_to_n = HashMap::from([
+        ('r', 0),
+        ('o', 1),
+        ('y', 2),
+        ('g', 3),
+        ('b', 4),
+        ('v', 5),
+    ]);
+
     let mut curr_pos: i32 = 0;
     let mut out: i32 = 0;
-    for c in sorted {
+    for c in input {
         let n: i32 = *c_to_n.get(&c).unwrap();
         let steps: i32;
         if n <= curr_pos {
