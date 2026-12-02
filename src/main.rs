@@ -6,7 +6,8 @@ use std::fs;
 
 fn main() {
     let solution_map = HashMap::from([
-        (String::from("1"), solutions::solution1::run),
+        (String::from("1"), solutions::solution1::run as fn(String)->(i32, i32)),
+        (String::from("2"), solutions::solution2::run as fn(String)->(i32, i32)),
     ]);
 
     let args: Vec<String> = env::args().collect();
@@ -23,7 +24,9 @@ fn main() {
         .expect("Unable to read input file");
 
     if let Some(f) = solution_map.get(day) {
-        f(input);
+        let out = f(input);
+        println!("p1: {}", out.0);
+        println!("p2: {}", out.1);
     } else {
         panic!("invalid day")
     }

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-pub fn run(input: String) {
+pub fn run(input: String) -> (i32, i32) {
     let nums = parse_input(input);
 
     let mut counts: HashMap<i32, i32> = HashMap::new();
@@ -16,8 +16,7 @@ pub fn run(input: String) {
     let p1: i32 = sorted_counts.iter().rev().take(3).map(|(k, _v)| *k).product();
     let p2: i32 = sorted_counts.iter().take(3).map(|(k, _v)| *k).product();
 
-    println!("part 1: {}", p1);
-    println!("part 2: {}", p2);
+    (p1, p2)
 }
 
 fn parse_input(input: String) -> Vec<i32> {
